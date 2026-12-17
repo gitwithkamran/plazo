@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plazo"
+version = "0.1.0"
+description = "Read deadlines from Spanish or English terms text and get exact ISO 8601 timestamps"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+
+[project.scripts]
+plazo = "plazo.__main__:main"
+
+[tool.setuptools]
+packages = ["plazo"]
