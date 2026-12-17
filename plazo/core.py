@@ -190,6 +190,8 @@ def parse(text: str, *, default_zone: str = "Europe/Madrid", today: date | None 
 
 
 def _ics_escape(s: str) -> str:
+    s = s.replace("\r\n", "\n").replace("\r", "\n")
+    s = "".join(c for c in s if c == "\n" or c == "\t" or ord(c) >= 32 and ord(c) != 127)  # drop other control chars
     return s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
 
 

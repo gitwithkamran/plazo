@@ -92,6 +92,14 @@ class Ics(unittest.TestCase):
         self.assertEqual(ics, to_ics(parse("24/12/2026 23:59", today=T), "Sorteo, cesta; Navidad"))  # deterministic
 
 
+class IcsInjection(unittest.TestCase):
+    def test_control_chars_cannot_add_properties(self):
+        ics = to_ics(parse("24/12/2026 23:59", today=T), "a\rATTENDEE:x@example.com\r\nX:1\x00\x1b")
+        lines = ics.split("\r\n")
+        self.assertFalse(any(l.startswith(("ATTENDEE", "X:")) for l in lines))
+        self.assertTrue(all("\r" not in l and "\x00" not in l and "\x1b" not in l for l in lines))
+
+
 class Cli(unittest.TestCase):
     def run_cli(self, *args, stdin=None):
         return subprocess.run([sys.executable, "-m", "plazo", *args], input=stdin, capture_output=True, text=True, encoding="utf-8")
