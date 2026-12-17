@@ -15,7 +15,9 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -t . -v
-      - run: python -m plazo --today 2026-12-17 "Fecha limite: 24 de diciembre de 2026 a las 23:59 h"
+      - name: real example
+        run: |
+          python -m plazo --today 2026-12-17 "Fecha limite: 24 de diciembre de 2026 a las 23:59 h"
       - name: text without a date must exit 1
         shell: bash
         run: |
