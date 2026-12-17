@@ -16,7 +16,7 @@ UTC offset, tells you what it had to assume, and can write a calendar event with
 
 ## Install
 
-No dependencies. Python 3.9 or newer.
+No dependencies. Python 3.10 or newer.
 
 ```
 pip install git+https://github.com/gitwithkamran/plazo
@@ -79,10 +79,10 @@ Always check the official terms when the flags are set; `plazo` reads text, it d
 
 ## How it was tested
 
-19 unit tests (`python -m unittest discover -s tests -t .`) cover Spanish and English forms, ranges,
+20 unit tests (`python -m unittest discover -s tests -t .`) cover Spanish and English forms, ranges,
 the 2027 summer-time switch hours, Canary Islands, 12 am/pm, 24:00, missing year, invalid dates,
 deterministic `.ics` output and the CLI (arguments, stdin, JSON, exit code). CI runs them on Linux
-and Windows with Python 3.9, 3.12 and 3.13. All examples here are synthetic.
+and Windows with Python 3.10, 3.12 and 3.13. All examples here are synthetic.
 
 Not tested: text in other languages, scanned PDFs (extract the text first), historical dates before the current EU rule.
 
